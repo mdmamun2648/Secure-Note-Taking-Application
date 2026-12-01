@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const rateLimit = require('express-rate-limit');
+const { authenticate } = require('../common/middleware/auth');
+const { asyncHandler } = require('../common/utils/api');
+const controller = require('../controllers/authController');
+const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 50, standardHeaders: true, legacyHeaders: false });
+router.post('/register', authLimiter, asyncHandler(controller.register));
+router.post('/login', authLimiter, asyncHandler(controller.login));
+router.get('/me', authenticate, controller.getMe);
+router.patch('/me', authenticate, asyncHandler(controller.updateMe));
+module.exports = router;

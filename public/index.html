@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Notes</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 1.5rem auto; padding: 0 1rem; line-height: 1.4; }
+  nav button, .row button { margin-right: .4rem; }
+  input, textarea, select { display: block; margin: .3rem 0; padding: .4rem; width: 100%; box-sizing: border-box; font: inherit; }
+  .item { border: 1px solid #8884; border-radius: 4px; padding: .6rem; margin: .5rem 0; }
+  .row { display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+  #msg { color: #b00020; min-height: 1.4em; }
+  .muted { color: #888; font-size: .85em; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<h1>Secure Notes</h1>
+<div id="msg" role="alert"></div>
+
+<section id="auth">
+  <h2>Login</h2>
+  <form id="login-form">
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button>Login</button>
+  </form>
+  <h2>Register</h2>
+  <form id="register-form">
+    <input name="name" placeholder="Name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password (min 8)" minlength="8" required>
+    <input name="interests" placeholder="Interests, comma separated (e.g. chess, reading)">
+    <button>Register</button>
+  </form>
+</section>
+
+<section id="app" class="hidden">
+  <div class="row"><span id="who"></span><button id="logout">Logout</button></div>
+  <nav id="tabs"></nav>
+  <hr>
+  <div id="content"></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

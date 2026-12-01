@@ -1,0 +1,12 @@
+const router = require('express').Router();
+const { authenticate, requireRole } = require('../common/middleware/auth');
+const { asyncHandler } = require('../common/utils/api');
+const controller = require('../controllers/userController');
+router.use(authenticate, requireRole('admin'));
+router.get('/', asyncHandler(controller.listUsers));
+router.get('/grouped-by-interests', asyncHandler(controller.groupUsersByInterests));
+router.post('/', asyncHandler(controller.createUser));
+router.get('/:id', asyncHandler(controller.getUser));
+router.patch('/:id', asyncHandler(controller.updateUser));
+router.delete('/:id', asyncHandler(controller.deleteUser));
+module.exports = router;
